@@ -19,7 +19,7 @@ A web-based Student Management System developed with **Laravel 12**. The applica
 ## Features
 
 - User registration and login
-- Login **Remember Me** option
+- Login Remember Me option
 - Role-based access for Admin, Teacher, and Student
 - Department management
 - Student management, including student login account linking
@@ -48,12 +48,15 @@ Access is checked on the server using middleware and Gates. Hiding a menu item i
 ## Technology Stack
 
 - **Backend:** PHP 8.2+, Laravel 12
-- **Database:** SQLite by default in `.env.example`; MySQL can also be configured
+- **Database:** MySQL
+- **Database Management:** phpMyAdmin
+- **Local Server:** XAMPP
 - **Frontend:** Blade templates, HTML, CSS, Bootstrap 5.3
 - **Icons:** Bootstrap Icons
 - **Charts:** Chart.js
 - **Typography:** Google Fonts (Inter)
-- **Dependency manager:** Composer
+- **Dependency Manager:** Composer
+- **Version Control:** Git and GitHub
 
 The application layout loads Bootstrap, Bootstrap Icons, Google Fonts, and Chart.js from CDNs. The current Blade application layout does not require a Vite asset build, so Node.js/npm is not required for the normal setup described below. An internet connection is needed for the CDN-hosted frontend assets.
 
@@ -61,21 +64,22 @@ The application layout loads Bootstrap, Bootstrap Icons, Google Fonts, and Chart
 
 - PHP 8.2 or later
 - Composer
-- SQLite PHP extension (if using SQLite), or MySQL 8+/MariaDB (if using MySQL)
+- MySQL 8+ or MariaDB
+- XAMPP or another local PHP/MySQL environment
 - A web browser
 
 ## Installation
 
 ### 1. Get the project
 
-Clone your GitHub repository, or open the project folder you have received.
+Clone the GitHub repository:
 
 ```bash
 git clone https://github.com/abdillahishfaqawan/student-management-system.git
-cd student-management
+cd student-management-system
 ```
 
-The repository URL above is the project's current GitHub remote.
+Alternatively, download the repository as a ZIP file and extract it.
 
 ### 2. Install PHP dependencies
 
@@ -91,7 +95,7 @@ composer install
 Copy-Item .env.example .env
 ```
 
-** macOS/Linux:**
+**macOS/Linux:**
 
 ```bash
 cp .env.example .env
@@ -103,27 +107,17 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-### 5. Configure the database
+### 5. Configure the MySQL database
 
-The supplied `.env.example` is configured for SQLite:
+Start Apache and MySQL from XAMPP.
 
-```env
-DB_CONNECTION=sqlite
+Open phpMyAdmin and create a database named:
+
+```text
+student_management
 ```
 
-Make sure the SQLite database file exists. On Windows PowerShell:
-
-```powershell
-New-Item -ItemType File -Force database/database.sqlite
-```
-
-On macOS/Linux:
-
-```bash
-touch database/database.sqlite
-```
-
-If you prefer MySQL, create a database (for example, `student_management`) and update the database settings in `.env`:
+Update the database settings in your `.env` file:
 
 ```env
 DB_CONNECTION=mysql
@@ -142,7 +136,7 @@ Use the database username and password configured on your own computer.
 php artisan migrate --seed
 ```
 
-The database seeder creates the initial Admin account if it does not already exist. See the [Default Admin Account](#default-admin-account) section.
+The database seeder creates the initial Admin account if it does not already exist. See the Default Admin Account section.
 
 ### 7. Start the local server
 
@@ -172,52 +166,60 @@ If the database has already been seeded and the Admin account exists, running `p
 ## Main Modules
 
 ### Dashboard
+
 - Displays student and department statistics.
 - Shows department-wise student and attendance charts.
 - Displays a Recent Students table and the number of students in the Trash Bin.
 
 ### Departments
+
 - Create, view, update, and delete department records.
 
 ### Students
+
 - Add and update student information.
 - Assign department, roll number, semester, and status.
 - Link a student record with a student login account.
 - Move a deleted student to the Trash Bin.
 
 ### Trash Bin
+
 - View soft-deleted student records.
 - Restore a student.
 - Permanently delete a student when required.
 
 ### Teachers and Subjects
+
 - Create teacher accounts.
 - Add subjects and assign teachers to subjects.
 - Update a subject's assigned teacher.
 
 ### Attendance
+
 - Select a department, semester, and date.
 - Mark students Present, Absent, or Leave.
 - Use the **Mark all present** action.
 - Save attendance and view attendance percentage reports.
 
 ### Results
+
 - Select a subject and enter marks out of 100.
 - View student result cards with grades and GPA.
 - Print the result card.
 
 ### Student Portal
+
 - Students can view their own results.
 - Students can view their own attendance history and attendance percentage.
 
 ## Middleware, Gates, and Blade Directives
 
-The project demonstrates Laravel authorization and Blade features:
+The project demonstrates Laravel authorization and Blade features.
 
 ### Middleware
 
-- **`CheckAdmin`**: checks whether the authenticated user is an Admin through the `manage-students` Gate; otherwise, access is denied.
-- **`AuthorizeUser`**: checks whether the authenticated user has an active role permitted for the route. It can be used with specific roles such as `admin`, `teacher`, or `student`.
+- **`CheckAdmin`**: Checks whether the authenticated user is an Admin through the `manage-students` Gate; otherwise, access is denied.
+- **`AuthorizeUser`**: Checks whether the authenticated user has an active role permitted for the route. It can be used with specific roles such as `admin`, `teacher`, or `student`.
 
 Middleware aliases are registered in `bootstrap/app.php`:
 
@@ -246,7 +248,9 @@ The Blade templates use:
 
 ## Screenshots
 
-Add screenshots of the running application to a folder named `screenshots` in the project root. Suggested filenames:
+Add screenshots of the running application to a folder named `screenshots` in the project root.
+
+Suggested filenames:
 
 | Screenshot | Suggested filename |
 |---|---|
@@ -289,14 +293,16 @@ The repository currently includes Laravel's example test files. Complete feature
 
 ## Project Notes
 
+- The project uses MySQL as its database.
 - Do not upload the `.env` file to GitHub. It contains machine-specific and potentially sensitive configuration.
 - Keep `.env.example` in the repository so another developer can create their own environment file.
 - Do not upload `vendor/`, `node_modules/`, local database files, application logs, or private Git credentials.
 - Before sharing the repository, confirm that the `.gitignore` file excludes environment files and local/generated files.
-- Replace the Git clone placeholder above with the real GitHub repository URL after creating the repository.
 
 ---
 
 **Project:** Student Management System  
 **Framework:** Laravel 12  
-**Purpose:** Academic/assignment project
+**Database:** MySQL  
+**Purpose:** Academic/Assignment Project  
+**GitHub:** https://github.com/abdillahishfaqawan/student-management-system
