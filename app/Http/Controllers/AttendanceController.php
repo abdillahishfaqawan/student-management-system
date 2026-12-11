@@ -62,7 +62,7 @@ class AttendanceController extends Controller
         }
 
         return redirect()->route('attendance.index', $request->only('department_id', 'semester', 'date'))
-            ->with('success', 'Attendance save ho gayi.');
+            ->with('success', 'Attendance saved successfully.');
     }
 
     public function report(Request $request)

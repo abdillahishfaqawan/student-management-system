@@ -9,7 +9,7 @@ class TeacherController extends Controller
 {
     public function index()
     {
-        $teachers = User::where('role', 'teacher')->orderBy('name')->get();
+        $teachers = User::withRole('teacher')->orderBy('name')->get();
 
         return view('teachers.index', compact('teachers'));
     }
@@ -22,17 +22,17 @@ class TeacherController extends Controller
             'password' => ['required', 'string', 'min:8'],
         ]);
 
-        User::create($data + ['role' => 'teacher']);
+        User::createWithRole($data, 'teacher');
 
-        return back()->with('success', 'Teacher add ho gaya.');
+        return back()->with('success', 'Teacher added successfully.');
     }
 
     public function destroy(User $teacher)
     {
-        abort_unless($teacher->role === 'teacher', 404);
+        abort_unless($teacher->hasRole('teacher'), 404);
 
         $teacher->delete();
 
-        return back()->with('success', 'Teacher delete ho gaya.');
+        return back()->with('success', 'Teacher deleted successfully.');
     }
 }

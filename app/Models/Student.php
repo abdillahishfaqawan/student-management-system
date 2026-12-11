@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Student extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
-        'user_id', 'department_id', 'roll_number', 'name',
-        'father_name', 'semester', 'phone', 'address',
+        'user_id', 'department_id', 'roll_number', 'name', 'email',
+        'father_name', 'semester', 'phone', 'address', 'status',
     ];
 
     public function user()
@@ -38,7 +41,7 @@ class Student extends Model
             ->sortKeys();
     }
 
-    // Admin ko sab students, teacher ko sirf wo jin ka department+semester us ke subject se match kare
+    // Admin sees every student; a teacher only sees students of the department and semester they teach
     public function scopeVisibleTo($query, User $user)
     {
         if ($user->role === 'admin') {

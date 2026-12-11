@@ -41,7 +41,7 @@ class DepartmentController extends Controller
 
     public function destroy(Department $department)
 {
-    if ($department->students()->exists()) {
+   if ($department->students()->withTrashed()->exists() || $department->subjects()->exists()) {
         return redirect()->route('departments.index')
             ->with('success', 'Is department mein students hain, delete nahi ho sakta.');
     }

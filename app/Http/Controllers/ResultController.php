@@ -64,7 +64,7 @@ class ResultController extends Controller
         }
 
         return redirect()->route('results.index', ['subject_id' => $subject->id])
-            ->with('success', 'Marks save ho gaye.');
+            ->with('success', 'Marks saved successfully.');
     }
 
     public function card(Request $request, Student $student)
